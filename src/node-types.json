@@ -354,6 +354,10 @@
           "named": true
         },
         {
+          "type": "character_lit",
+          "named": true
+        },
+        {
           "type": "func_call",
           "named": true
         },
@@ -456,6 +460,14 @@
     "named": false
   },
   {
+    "type": "char",
+    "named": false
+  },
+  {
+    "type": "character_lit",
+    "named": true
+  },
+  {
     "type": "directive",
     "named": true,
     "extra": true
@@ -510,6 +522,22 @@
   },
   {
     "type": "true",
+    "named": false
+  },
+  {
+    "type": "u16",
+    "named": false
+  },
+  {
+    "type": "u32",
+    "named": false
+  },
+  {
+    "type": "u64",
+    "named": false
+  },
+  {
+    "type": "u8",
     "named": false
   },
   {

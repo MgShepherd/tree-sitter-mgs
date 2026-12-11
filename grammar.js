@@ -109,6 +109,7 @@ export default grammar({
     term_expr: $ => choice(
       $.identifier,
       $.numeric_lit,
+      $.character_lit,
       $.bool_lit,
       $.func_call,
       $.array_lit,
@@ -163,6 +164,11 @@ export default grammar({
       'i16',
       'i32',
       'i64',
+      'u8',
+      'u16',
+      'u32',
+      'u64',
+      'char',
       'bool',
       'void',
     ),
@@ -179,6 +185,8 @@ export default grammar({
     identifier: _ => /[a-zA-Z_]+[a-zA-Z0-9_]*/,
 
     numeric_lit: _ => /[+-]?[0-9]+/,
+
+    character_lit: _ => /'[ -~]'/,
 
     bool_lit: _ => choice(
       'true',

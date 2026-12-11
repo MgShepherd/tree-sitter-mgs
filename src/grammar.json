@@ -384,6 +384,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "character_lit"
+        },
+        {
+          "type": "SYMBOL",
           "name": "bool_lit"
         },
         {
@@ -631,6 +635,26 @@
         },
         {
           "type": "STRING",
+          "value": "u8"
+        },
+        {
+          "type": "STRING",
+          "value": "u16"
+        },
+        {
+          "type": "STRING",
+          "value": "u32"
+        },
+        {
+          "type": "STRING",
+          "value": "u64"
+        },
+        {
+          "type": "STRING",
+          "value": "char"
+        },
+        {
+          "type": "STRING",
           "value": "bool"
         },
         {
@@ -675,6 +699,10 @@
     "numeric_lit": {
       "type": "PATTERN",
       "value": "[+-]?[0-9]+"
+    },
+    "character_lit": {
+      "type": "PATTERN",
+      "value": "'[ -~]'"
     },
     "bool_lit": {
       "type": "CHOICE",

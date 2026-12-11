@@ -8,6 +8,7 @@
 "-" @operator
 (primitive_type) @type
 (numeric_lit) @number
+(character_lit) @string
 (identifier) @variable
 (bool_lit) @keyword
 (directive) @comment @spell
