@@ -110,6 +110,7 @@ export default grammar({
       $.identifier,
       $.numeric_lit,
       $.character_lit,
+      $.string_lit,
       $.bool_lit,
       $.func_call,
       $.array_lit,
@@ -151,6 +152,7 @@ export default grammar({
       $.primitive_type,
       $.array_type,
       $.identifier,
+      'string',
     ),
 
     array_type: $ => seq(
@@ -187,6 +189,8 @@ export default grammar({
     numeric_lit: _ => /[+-]?[0-9]+/,
 
     character_lit: _ => /'[ -~]'/,
+
+    string_lit: _ => /"[ -~]+"/,
 
     bool_lit: _ => choice(
       'true',

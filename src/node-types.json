@@ -90,7 +90,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "array_type",
@@ -370,6 +370,10 @@
           "named": true
         },
         {
+          "type": "string_lit",
+          "named": true
+        },
+        {
           "type": "struct_lit",
           "named": true
         }
@@ -515,6 +519,14 @@
   {
     "type": "return",
     "named": false
+  },
+  {
+    "type": "string",
+    "named": false
+  },
+  {
+    "type": "string_lit",
+    "named": true
   },
   {
     "type": "struct",

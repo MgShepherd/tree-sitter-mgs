@@ -388,6 +388,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "string_lit"
+        },
+        {
+          "type": "SYMBOL",
           "name": "bool_lit"
         },
         {
@@ -594,6 +598,10 @@
         {
           "type": "SYMBOL",
           "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "string"
         }
       ]
     },
@@ -703,6 +711,10 @@
     "character_lit": {
       "type": "PATTERN",
       "value": "'[ -~]'"
+    },
+    "string_lit": {
+      "type": "PATTERN",
+      "value": "\"[ -~]+\""
     },
     "bool_lit": {
       "type": "CHOICE",
