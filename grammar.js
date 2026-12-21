@@ -10,7 +10,7 @@
 export default grammar({
   name: "mgs",
 
-  extras: $ => [/\s/, $.directive],
+  extras: $ => [/\s/, $.directive, $.comment],
 
   rules: {
     source_file: $ => repeat(choice($.function, $.type_definition)),
@@ -196,6 +196,9 @@ export default grammar({
       'true',
       'false',
     ),
+
     directive: _ => token(seq('--', optional(/\s/), choice('TEST', 'EXPECTED_STATUS_CODE', 'EXPECTED_COMPILATION_ERROR'), /.*/)),
+
+    comment: _ => token(seq('//', optional(/\s/), /.*/)),
   }
 });

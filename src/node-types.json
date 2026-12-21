@@ -472,6 +472,11 @@
     "named": true
   },
   {
+    "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
     "type": "directive",
     "named": true,
     "extra": true
