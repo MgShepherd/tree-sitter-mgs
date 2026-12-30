@@ -13,7 +13,7 @@ export default grammar({
   extras: $ => [/\s/, $.directive, $.comment],
 
   rules: {
-    source_file: $ => repeat(choice($.function, $.type_definition)),
+    source_file: $ => seq($.module_name_statement, repeat(choice($.include_statement, $.function, $.type_definition))),
 
     function: $ => seq(
       $.identifier,
@@ -36,6 +36,10 @@ export default grammar({
       '}',
       ';'
     ),
+
+    module_name_statement: $ => seq('module', $.string_lit, ';'),
+
+    include_statement: $ => seq('include', $.string_lit, ';'),
 
     parameter: $ => seq(
       $.identifier,
@@ -115,6 +119,7 @@ export default grammar({
       $.func_call,
       $.array_lit,
       $.struct_lit,
+      $.module_accessor,
     ),
 
     compound_expr: $ => seq(
@@ -146,6 +151,12 @@ export default grammar({
       '{',
       optional(seq($.field_assignment, repeat(seq(',', $.field_assignment)))),
       '}',
+    ),
+
+    module_accessor: $ => seq(
+      $.identifier,
+      '::',
+      $.func_call,
     ),
 
     data_type: $ => choice(
@@ -197,7 +208,7 @@ export default grammar({
       'false',
     ),
 
-    directive: _ => token(seq('--', optional(/\s/), choice('TEST', 'EXPECTED_STATUS_CODE', 'EXPECTED_COMPILATION_ERROR'), /.*/)),
+    directive: _ => token(seq('--', optional(/\s/), /.*/)),
 
     comment: _ => token(seq('//', optional(/\s/), /.*/)),
   }

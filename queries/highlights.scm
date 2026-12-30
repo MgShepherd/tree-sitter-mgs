@@ -4,6 +4,8 @@
 "var" @keyword
 "if" @keyword
 "else" @keyword
+"module" @keyword
+"include" @keyword
 "+" @operator
 "-" @operator
 "string" @type
